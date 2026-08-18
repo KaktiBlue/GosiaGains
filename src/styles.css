@@ -1,0 +1,233 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-matcha: var(--matcha);
+  --color-matcha-deep: var(--matcha-deep);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-cream: var(--cream);
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+  --font-montserrat: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-unbounded: "Unbounded", ui-sans-serif, system-ui, sans-serif;
+  --shadow-soft: var(--shadow-soft);
+  --shadow-elevated: var(--shadow-elevated);
+}
+
+@font-face {
+  font-family: "Montserrat";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/montserrat/v31/JTUHjIg1_i6t8kCHKm4532VJOt5-QNFgpCtZ6Ew-.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Unbounded";
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/unbounded/v12/Yq6F-LOTXCb04q32xlpat-6uR42XTqtG60bx040.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Unbounded";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/unbounded/v12/Yq6F-LOTXCb04q32xlpat-6uR42XTqtG6xjx040.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Unbounded";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/unbounded/v12/Yq6F-LOTXCb04q32xlpat-6uR42XTqtG68b2040.ttf") format("truetype");
+}
+
+:root {
+  --radius: 0.75rem;
+
+  /* Brand palette */
+  --background: #fffaf7;
+  --foreground: #212121;
+  --cream: #fff7f3;
+
+  --matcha: #ebceca;
+  --matcha-deep: #562f1a;
+  --sage: #ffefed;
+  --sage-soft: #fff7f3;
+
+  --card: #ffffff;
+  --card-foreground: var(--foreground);
+  --popover: #ffffff;
+  --popover-foreground: var(--foreground);
+
+  --primary: var(--matcha);
+  --primary-foreground: #212121;
+
+  --secondary: var(--sage-soft);
+  --secondary-foreground: var(--foreground);
+
+  --muted: var(--sage-soft);
+  --muted-foreground: #766b66;
+
+  --accent: var(--matcha);
+  --accent-foreground: #212121;
+
+  --destructive: oklch(0.62 0.2 25);
+  --destructive-foreground: oklch(0.99 0 0);
+
+  --border: #212121;
+  --input: #8c7d76;
+  --ring: var(--matcha-deep);
+
+  --font-display: "Avenir Next", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Avenir Next", "Helvetica Neue", ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 6px 6px 0 #ebceca;
+  --shadow-elevated: 10px 10px 0 #212121;
+}
+
+.dark {
+  --background: #1c1c1d;
+  --foreground: #f9f0e9;
+  --card: #292526;
+  --card-foreground: #f9f0e9;
+  --popover: #292526;
+  --popover-foreground: #f9f0e9;
+  --primary: var(--matcha);
+  --primary-foreground: #1c1c1d;
+  --secondary: #3a3030;
+  --secondary-foreground: #f9f0e9;
+  --muted: #3a3030;
+  --muted-foreground: #e3d0c4;
+  --accent: var(--matcha);
+  --accent-foreground: #1c1c1d;
+  --border: rgb(227 208 196 / 18%);
+  --input: rgb(227 208 196 / 22%);
+  --ring: var(--matcha);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.045em;
+    font-weight: 800;
+    line-height: 1.05;
+  }
+  ::selection {
+    background: var(--matcha);
+    color: var(--foreground);
+  }
+}
+
+@layer components {
+  main :where(.rounded-3xl.border, article.rounded-3xl) {
+    border-width: 2px;
+    border-color: var(--foreground);
+    box-shadow: 7px 7px 0 var(--matcha);
+  }
+  main :where(input, select, textarea) {
+    border-width: 2px;
+    border-color: var(--foreground);
+    background: white;
+  }
+  main :where(a.bg-foreground, button.bg-foreground) {
+    border: 2px solid var(--foreground);
+    font-weight: 700;
+  }
+  main :where(a.bg-matcha, button.bg-matcha) {
+    border: 2px solid var(--foreground);
+    font-weight: 700;
+  }
+}
+
+@layer utilities {
+  .container-px {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    .container-px {
+      padding-left: 3rem;
+      padding-right: 3rem;
+    }
+  }
+  .text-gradient-matcha {
+    color: var(--matcha-deep);
+  }
+  .bg-grain {
+    background-image: radial-gradient(rgb(188 142 117 / 0.14) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .divider-matcha {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--matcha), transparent);
+  }
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out both;
+  }
+  .frame-card {
+    border: 2px solid var(--foreground);
+    background: white;
+    box-shadow: 8px 8px 0 var(--matcha);
+    transition: transform 180ms ease, box-shadow 180ms ease;
+  }
+  .frame-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 11px 11px 0 var(--matcha);
+  }
+  .frame-image {
+    border: 2px solid var(--foreground);
+    box-shadow: 12px 12px 0 var(--matcha);
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
